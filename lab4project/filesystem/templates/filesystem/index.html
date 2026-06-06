@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лаб4</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@400;700;900&display=swap');
+
+  :root {
+    --bg: #080b0f;
+    --surface: #0e1318;
+    --border: #1a2230;
+    --accent: #00d4ff;
+    --accent2: #ff6b6b;
+    --accent3: #7fff6e;
+    --accent4: #ffcc00;
+    --text: #cdd9e5;
+    --muted: #4a5568;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background-image:
+      radial-gradient(ellipse at 10% 10%, #001a2e 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 90%, #0a1a0a 0%, transparent 45%);
+  }
+
+  header { text-align: center; margin-bottom: 48px; }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 4vw, 38px);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  header p { margin-top: 10px; color: var(--muted); font-size: 13px; }
+
+  .container { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--accent3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 14px;
+    resize: vertical;
+    min-height: 140px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--accent); }
+
+  input[type="file"] {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 12px 14px;
+  }
+
+  .file-label {
+    display: block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,212,255,0.3);
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .result-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .result-box.p1 { border-color: var(--accent3); }
+  .result-box.p2 { border-color: var(--accent); }
+
+  .result-box .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .result-box.p1 .num { color: var(--accent3); }
+  .result-box.p2 .num { color: var(--accent); }
+
+  .result-box .desc {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .result-box .sub {
+    font-size: 11px;
+    color: var(--accent4);
+    margin-top: 6px;
+    word-break: break-all;
+  }
+
+  .disk-bar-wrap {
+    margin-bottom: 20px;
+  }
+
+  .disk-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .disk-bar {
+    width: 100%;
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .disk-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent4));
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+
+  /* Table */
+  .table-wrap {
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .table-wrap::-webkit-scrollbar { width: 4px; }
+  .table-wrap::-webkit-scrollbar-track { background: var(--bg); }
+  .table-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+  thead th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+  }
+
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(0,212,255,0.04); }
+
+  tbody td { padding: 7px 12px; vertical-align: middle; }
+
+  .dir-path { color: var(--accent); word-break: break-all; }
+
+  .size-num { color: var(--text); text-align: right; font-weight: 700; }
+
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .badge.small { background: rgba(127,255,110,0.12); color: var(--accent3); }
+  .badge.big   { background: rgba(74,85,104,0.3); color: var(--muted); }
+  .badge.delete { background: rgba(0,212,255,0.15); color: var(--accent); }
+
+  .status-bar {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    font-size: 11px; color: var(--muted); margin-bottom: 14px;
+  }
+  .status-bar b { color: var(--text); }
+
+  .error {
+    background: rgba(255,107,107,0.1);
+    border: 1px solid var(--accent2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--accent2);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">010101</div>
+  <h1>Аналіз файлової системи</h1>
+  <p>Парсимо і рахуємо розміри директорій.</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-title">Термінальний вивід</div>
+
+    {% if form.errors %}
+      <div class="error">
+        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.data_text }}
+      <span class="file-label">Або завантажте .txt файл</span>
+      {{ form.data_file }}
+      <button type="submit" class="btn">▶ Аналізувати</button>
+    </form>
+  </div>
+
+  {% if analyzed %}
+
+  <div class="card">
+    <div class="card-title">Результати</div>
+
+    <!-- Disk bar -->
+    <div class="disk-bar-wrap">
+      <div class="disk-labels">
+        <span>Використано: <b style="color:var(--accent2)">{{ used }}</b></span>
+        <span>Вільно: <b style="color:var(--accent3)">{{ free }}</b></span>
+        <span>Диск: 70,000,000</span>
+      </div>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-box p1">
+        <div class="num">{{ part1 }}</div>
+        <div class="desc">Частина 1<br>Сума директорій<br>≤ 100,000</div>
+      </div>
+      <div class="result-box p2">
+        <div class="num">{{ part2 }}</div>
+        <div class="desc">Частина 2<br>Найменша директорія<br>для видалення</div>
+        <div class="sub">{{ part2_dir }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">всі директорії</div>
+    <div class="status-bar">
+      <span>Всього директорій: <b>{{ total_dirs }}</b></span>
+      <span style="color:var(--accent3)">≤ 100k: <b>{{ small_dirs }}</b></span>
+      <span style="color:var(--muted)">Потрібно звільнити: <b style="color:var(--accent4)">{{ to_free }}</b></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Шлях</th>
+            <th style="text-align:right">Розмір</th>
+            <th style="text-align:center">Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in all_dirs %}
+          <tr>
+            <td class="dir-path">{{ d.path }}</td>
+            <td class="size-num">{{ d.size }}</td>
+            <td style="text-align:center">
+              {% if d.size == part2 %}
+                <span class="badge delete">🗑 ВИДАЛИТИ</span>
+              {% elif d.small %}
+                <span class="badge small">≤ 100k</span>
+              {% else %}
+                <span class="badge big">велика</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% endif %}
+
+</div>
+
+</body>
+</html>
